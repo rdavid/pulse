@@ -15,26 +15,26 @@ RUN \
 		libssl3=3.5.9-r0 \
 		netcat-openbsd~=1.234 \
 		tzdata~=2026 \
-	&& adduser -D -u 1001 "$USER" "$USER" \
-	&& cp /usr/share/zoneinfo/"$TZ" /etc/localtime \
-	&& printf %s "$TZ" > /etc/timezone \
+	&& adduser -D -u 1001 $USER $USER \
+	&& cp /usr/share/zoneinfo/$TZ /etc/localtime \
+	&& printf %s $TZ > /etc/timezone \
 	&& curl \
 		--fail \
 		--location \
 		--retry 3 \
 		--show-error \
 		--silent \
-		"$BASE_SRC/v$BASE_REL.tar.gz" | \
+		$BASE_SRC/v$BASE_REL.tar.gz | \
 		tar \
 			--directory /usr/local/bin \
 			--extract \
 			--gzip \
 			--strip-components=2 \
-			shellbase-"$BASE_REL"/lib/base.sh
+			shellbase-$BASE_REL/lib/base.sh
 COPY LICENSES/* /licenses/
 USER 1001
-WORKDIR /home/"$USER"
+WORKDIR /home/$USER
 COPY \
-	--chown="$USER":"$USER" \
+	--chown=$USER:$USER \
 	client/client .
 CMD ["./client"]
