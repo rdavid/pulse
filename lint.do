@@ -1,4 +1,3 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
@@ -11,22 +10,23 @@
 # hands any further operands to it as positional parameters, so files after
 # the first would be silently skipped rather than checked.
 #
-# Shellcheck cannot follow the sourced file or see variables it reads:
-#  shellcheck disable=SC1091,SC2034
+# Shellcheck checks the file as sh, and cannot follow the sourced file or see
+# the variables it reads:
+#  shellcheck shell=sh disable=SC1091,SC2034
 redo-ifchange \
-	./.conform.yaml \
-	./.github/*.yml \
-	./.github/workflows/*.yml \
-	./.hadolint.yaml \
 	./*.do \
-	./client/client \
-	./client/Containerfile \
-	./server/server \
-	./server/Containerfile \
 	./*.toml \
 	./*.yml \
+	./.conform.yaml \
+	./.github/*.yml \
+	./.github/pages/*.html \
+	./.github/workflows/*.yml \
+	./.hadolint.yaml \
 	./README.adoc \
-	./lychee.toml
+	./client/Containerfile \
+	./client/client \
+	./server/Containerfile \
+	./server/server
 readonly \
 	BASE_APP_VERSION=0.9.20261130 \
 	BASE_MIN_VERSION=0.9.20260707
@@ -61,7 +61,8 @@ cmd_runif shellcheck \
 	./*.do \
 	./client/client \
 	./server/server
-cmd_runif shfmt -d \
+cmd_runif shfmt \
+	--diff \
 	./*.do \
 	./client/client \
 	./server/server

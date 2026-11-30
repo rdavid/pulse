@@ -1,4 +1,3 @@
-# shellcheck shell=sh
 # vi: lbr noet sw=2 ts=2 tw=79 wrap
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
@@ -12,16 +11,17 @@
 # console through the shellbase loggers, while the script itself prints only
 # OK to stdout, which redo captures as the target.
 #
-# Shellcheck cannot follow the sourced file or see variables it reads:
-#  shellcheck disable=SC1091,SC2034
+# Shellcheck checks the file as sh, and cannot follow the sourced file or see
+# the variables it reads:
+#  shellcheck shell=sh disable=SC1091,SC2034
 redo-ifchange \
-	./client/client \
+	./*.yml \
 	./client/Containerfile \
-	./server/server \
+	./client/client \
 	./server/Containerfile \
-	./*.yml
+	./server/server
 readonly \
-	BASE_APP_VERSION=0.9.20261026 \
+	BASE_APP_VERSION=0.9.20261130 \
 	BASE_MIN_VERSION=0.9.20260707
 . base.sh
 STP=true

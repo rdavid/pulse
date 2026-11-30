@@ -30,4 +30,9 @@ jobs:
         with:
           persist-credentials: false
       - uses: mfinelli/setup-shfmt@v4.0.1
-      - run: shfmt -d ./*.do ./client/client ./server/server
+      - run: |
+          shfmt \
+            --diff \
+            ./*.do \
+            ./client/client \
+            ./server/server
