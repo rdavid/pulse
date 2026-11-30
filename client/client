@@ -3,14 +3,16 @@
 # SPDX-FileCopyrightText: 2025-2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# The script uses local variables. They are not POSIX, but most shells support
-# them. See:
-#  https://stackoverflow.com/q/18597697
+# Sends the host uptime and the IPv4 addresses of its network interfaces to
+# the pulse server every INTERVAL seconds. Listens on LISTEN_PORT for the die
+# message and terminates when it arrives. POSIX does not define local, but
+# BusyBox, dash, and mksh support it.
+#
 # Silences the warnings about local variables, the unfollowed source, and
 # unused variables:
 #  shellcheck disable=SC1091,SC2034,SC3043
 readonly \
-	BASE_APP_VERSION=0.9.20261026 \
+	BASE_APP_VERSION=0.9.20261130 \
 	INTERVAL=5 \
 	LISTEN_PORT="${LISTEN_PORT:-9090}" \
 	SERVER_HOST="${SERVER_HOST:-server}" \
@@ -31,7 +33,7 @@ main() {
 # Each entry has the form "<interface> <IP/CIDR>" and a semicolon separates
 # the entries.
 iface() {
-	ip -o -4 addr show | awk '{print $2, $4}' | paste -sd ';' -
+	ip -4 -o addr show | awk '{print $2, $4}' | paste -d ';' -s -
 }
 
 # Listens in a background process for the die message and terminates the
@@ -64,5 +66,4 @@ sendd() {
 	done
 }
 
-# Entry point.
 main "$@"
