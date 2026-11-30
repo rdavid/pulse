@@ -23,10 +23,11 @@ redo-ifchange \
 	./client/Containerfile \
 	./server/server \
 	./server/Containerfile \
+	./*.toml \
 	./*.yml \
 	./README.adoc
 readonly \
-	BASE_APP_VERSION=0.9.20261026 \
+	BASE_APP_VERSION=0.9.20261130 \
 	BASE_MIN_VERSION=0.9.20260707
 . base.sh
 cmd_runif actionlint
@@ -52,6 +53,8 @@ cmd_runif shfmt -d \
 	./*.do \
 	./client/client \
 	./server/server
+cmd_runif tombi lint
+cmd_runif tombi format --check
 cmd_runif typos
 cmd_runif yamllint \
 	./.conform.yaml \

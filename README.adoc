@@ -28,6 +28,7 @@
 :url-shfmt: https://pkg.go.dev/mvdan.cc/sh/v3/cmd/shfmt
 :url-test-lnx: https://github.com/rdavid/pulse/actions/workflows/test-lnx.yml
 :url-test-mac: https://github.com/rdavid/pulse/actions/workflows/test-mac.yml
+:url-tombi: https://tombi-toml.github.io/tombi/
 :url-typos: https://docs.rs/crate/typos-cli/latest
 :url-yamllint: https://yamllint.readthedocs.io/
 :url-zizmor: https://docs.zizmor.sh/
@@ -117,6 +118,7 @@ Compose.
 {url-reuse}[`reuse`],
 {url-shellcheck}[`shellcheck`],
 {url-shfmt}[`shfmt`],
+{url-tombi}[`tombi`],
 {url-typos}[`typos`],
 {url-yamllint}[`yamllint`],
 {url-zizmor}[`zizmor`].
