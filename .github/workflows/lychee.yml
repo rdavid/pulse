@@ -1,0 +1,54 @@
+# SPDX-FileCopyrightText: 2026 David Rabkin
+# SPDX-License-Identifier: 0BSD
+#
+# Checks the links in the scripts, configuration, and documentation with
+# lychee, which reads its settings from lychee.toml. Runs on every push and
+# pull request with no path filter on purpose. A link can appear in any file.
+# The weekly schedule reports a dead link even when the repository is quiet.
+# The cache step restores the lychee cache of an earlier run, so a link
+# checked within a day skips the request.
+---
+name: lychee
+'on':
+  pull_request:
+  push:
+    branches: [master]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+defaults:
+  run:
+    shell: sh
+jobs:
+  lychee:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v6.1.0
+        with:
+          key: lychee-${{ github.sha }}
+          path: .lycheecache
+          restore-keys: lychee-
+      - uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: >-
+            --no-progress
+            *.do
+            *.yml
+            '.github/**/*.yml'
+            .github/pages/*.html
+            README.adoc
+            client/Containerfile
+            client/client
+            server/Containerfile
+            server/server
+          fail: true
+          lycheeVersion: v0.24.2

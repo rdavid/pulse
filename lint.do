@@ -25,7 +25,8 @@ redo-ifchange \
 	./server/Containerfile \
 	./*.toml \
 	./*.yml \
-	./README.adoc
+	./README.adoc \
+	./lychee.toml
 readonly \
 	BASE_APP_VERSION=0.9.20261130 \
 	BASE_MIN_VERSION=0.9.20260707
@@ -44,6 +45,17 @@ cmd_runif gitleaks detect --no-banner --redact
 cmd_runif hadolint \
 	./client/Containerfile \
 	./server/Containerfile
+cmd_runif lychee \
+	--no-progress \
+	./*.do \
+	./*.yml \
+	'./.github/**/*.yml' \
+	./.github/pages/*.html \
+	./README.adoc \
+	./client/Containerfile \
+	./client/client \
+	./server/Containerfile \
+	./server/server
 cmd_runif reuse lint
 cmd_runif shellcheck \
 	./*.do \

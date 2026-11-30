@@ -19,6 +19,7 @@
 :url-hadolint: https://hadolint.github.io/hadolint/
 :url-hoc: https://hitsofcode.com/view/github/rdavid/pulse?branch=master
 :url-license: https://github.com/rdavid/pulse/blob/master/LICENSES/0BSD.txt
+:url-lychee: https://lychee.cli.rs/
 :url-pages: https://rdavid.github.io/pulse/
 :url-redo: http://cr.yp.to/redo.html
 :url-releases: https://github.com/rdavid/pulse/releases
@@ -115,6 +116,7 @@ Compose.
 {url-conform}[`conform`],
 {url-gitleaks}[`gitleaks`],
 {url-hadolint}[`hadolint`],
+{url-lychee}[`lychee`],
 {url-reuse}[`reuse`],
 {url-shellcheck}[`shellcheck`],
 {url-shfmt}[`shfmt`],
