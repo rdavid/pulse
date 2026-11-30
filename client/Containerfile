@@ -17,7 +17,7 @@ RUN \
 		tzdata~=2026 \
 	&& adduser -D -u 1001 $USER $USER \
 	&& cp /usr/share/zoneinfo/$TZ /etc/localtime \
-	&& printf %s $TZ > /etc/timezone \
+	&& printf %s $TZ >/etc/timezone \
 	&& curl \
 		--fail \
 		--location \

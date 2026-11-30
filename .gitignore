@@ -2,8 +2,8 @@
 .redo
 1
 all
-dat
 build
 clean
+dat
 lint
 test
